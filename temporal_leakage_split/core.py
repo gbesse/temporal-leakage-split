@@ -17,8 +17,13 @@ def run(data):
             group=identifier(r['group'])
             if group in groups:union(r['id'],groups[group])
             else:groups[group]=r['id']
-    if len(data.get('links',[]))>10000:raise ValueError('links')
-    for a,b in data.get('links',[]):union(a,b)
+    links = data.get('links',[])
+    if not isinstance(links,list) or len(links)>10000:raise ValueError('links')
+    for link in links:
+        if not isinstance(link,(tuple,list)) or len(link)!=2 or any(not isinstance(node,str) for node in link):
+            raise ValueError('Lien invalide / Invalid link / Enlace no válido')
+        a,b = link
+        union(a,b)
     test_components={find(r['id']) for r in rows if r['time']>=cut};train=[];test=[];purged=[]
     for r in rows:
         reasons=[]

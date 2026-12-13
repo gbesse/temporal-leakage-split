@@ -73,3 +73,12 @@ Pruebas de dominio, casos límite e interfaz FR/EN/ES. CI prueba Python 3.11/3.1
 
 - https://github.com/gbesse/autonomy-meter
 - https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software
+
+
+## Mise à jour / Update / Actualización
+
+Valide la structure des liens de lignée avant de fusionner les groupes. Une chaîne ne compte plus comme une paire.
+
+Validate lineage link structure before merging groups. Strings no longer act as identifier pairs.
+
+Validar la estructura de enlaces de linaje antes de unir grupos. Las cadenas ya no funcionan como pares.
